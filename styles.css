@@ -1,0 +1,253 @@
+:root {
+    --color-dark-blue: #082A3A;
+    --color-teal: #189AB4;
+    --color-light-teal: #78D5E3;
+    --color-green: #3D9970; /* Correct letter, correct spot */
+    --color-yellow: #FF851B; /* Correct letter, wrong spot */
+    --color-gray: #444; /* Incorrect letter */
+    --color-tile-border: #3A798A;
+    --color-white: #EAEAEA;
+    --font-family: 'Arial', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--color-dark-blue);
+    color: var(--color-white);
+    font-family: var(--font-family);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* Hide fish overflow */
+    position: relative;
+}
+
+/* --- BACKGROUND ANIMATION (Fish/Water Effect) --- */
+.background-fish {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><filter id="f" x="-10" y="-10" width="120" height="120"><feTurbulence baseFrequency="0.05" numOctaves="3" result="t" /><feDisplacementMap in2="t" in="SourceGraphic" scale="10" xChannelSelector="R" yChannelSelector="G" /></filter></defs><rect width="100" height="100" fill="%23082A3A" /><g filter="url(%23f)"><circle cx="50" cy="50" r="10" fill="rgba(24, 154, 180, 0.15)" /><circle cx="20" cy="80" r="7" fill="rgba(24, 154, 180, 0.1)" /><circle cx="85" cy="15" r="12" fill="rgba(24, 154, 180, 0.2)" /></g></svg>');
+    background-size: cover;
+    opacity: 0.8;
+    animation: waterRipple 15s infinite alternate ease-in-out;
+    z-index: -1;
+}
+
+@keyframes waterRipple {
+    from { transform: scale(1) rotate(0deg); opacity: 0.8; }
+    to { transform: scale(1.05) rotate(3deg); opacity: 0.9; }
+}
+
+/* --- MAIN GAME CONTAINER --- */
+.game-container {
+    background-color: rgba(10, 50, 70, 0.95); /* Semi-transparent dark overlay */
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 0 40px rgba(24, 154, 180, 0.5);
+    max-width: 500px;
+    width: 90%;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--color-teal);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.title {
+    font-size: 2.5em;
+    color: var(--color-light-teal);
+    letter-spacing: 5px;
+    text-shadow: 0 0 10px rgba(120, 213, 227, 0.8);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-id {
+    font-size: 0.9em;
+    color: var(--color-teal);
+}
+
+.disconnect-btn {
+    background-color: var(--color-green);
+    color: var(--color-white);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.disconnect-btn:hover {
+    background-color: #337A5B;
+}
+
+/* --- INSTRUCTIONS --- */
+.instructions-box {
+    background-color: rgba(24, 154, 180, 0.1);
+    border: 1px solid var(--color-teal);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.instructions-box h2 {
+    color: var(--color-light-teal);
+    margin-bottom: 10px;
+}
+
+.instructions-box ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.instructions-box li {
+    margin-bottom: 5px;
+    padding-left: 10px;
+    border-left: 3px solid var(--color-teal);
+}
+
+
+/* --- GAME BOARD --- */
+.board {
+    display: grid;
+    grid-template-rows: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.tile {
+    width: 100%;
+    height: 55px; /* Adjust as needed */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2em;
+    font-weight: bold;
+    text-transform: uppercase;
+    border: 3px solid var(--color-tile-border);
+    border-radius: 10px;
+    background-color: transparent;
+    transition: transform 0.3s, background-color 0.5s, border-color 0.3s;
+}
+
+.tile.filled {
+    border-color: var(--color-teal);
+    /* Animation for filling the tile */
+    animation: pop 0.1s ease-out;
+}
+
+/* Tile flip/color change animation classes (set by JS) */
+.tile.correct {
+    background-color: var(--color-green);
+    border-color: var(--color-green);
+}
+.tile.present {
+    background-color: var(--color-yellow);
+    border-color: var(--color-yellow);
+}
+.tile.absent {
+    background-color: var(--color-gray);
+    border-color: var(--color-gray);
+}
+
+/* The flip animation */
+.tile.flip {
+    animation: flip-in 0.5s forwards;
+}
+@keyframes pop {
+    0% { transform: scale(0.9); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+@keyframes flip-in {
+    0% { transform: rotateX(0); }
+    50% { transform: rotateX(90deg); background-color: transparent; border-color: var(--color-tile-border);}
+    100% { transform: rotateX(0); }
+}
+
+/* --- KEYBOARD --- */
+.keyboard {
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+.key-row {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.key {
+    background-color: var(--color-teal);
+    color: var(--color-white);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    flex-grow: 1;
+    min-width: 30px;
+    height: 50px;
+    transition: background-color 0.1s, transform 0.1s;
+    text-transform: uppercase;
+    box-shadow: 0 4px var(--color-dark-blue);
+}
+
+.key:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px var(--color-dark-blue);
+}
+
+.key.large {
+    flex-grow: 1.5;
+    min-width: 60px;
+    padding: 10px 5px;
+}
+
+.key[data-key="DELETE"] svg {
+    width: 20px;
+    height: 20px;
+    transform: rotate(45deg) scaleX(-1);
+}
+
+/* Keyboard colors will be updated by JS on guess */
+.key.correct {
+    background-color: var(--color-green);
+    box-shadow: 0 4px #296849;
+}
+.key.present {
+    background-color: var(--color-yellow);
+    box-shadow: 0 4px #cc6a12;
+}
+.key.absent {
+    background-color: var(--color-gray);
+    box-shadow: 0 4px #333;
+}
