@@ -3,11 +3,15 @@ const WORD_LENGTH = 5;
 const MAX_ATTEMPTS = 6;
 // Custom Web3/Crypto word list (must be 5 letters and uppercase)
 const CRYPTO_WORDS = [
-    "CHAIN", "BLOCK", "STORE", "VALUE", "PROOF", "TRUST", 
-    "OWNER", "ASSET", "STORE", "SCALE", "SERVE", "RULES", 
-    "LOGIC", "TOKEN", "FILES", "NODES", "MINER", 
-    "CRYPT", "SMART", "IRYNA", "SHUGO", "DESHI",
-    "HIRYS"
+"CHAIN", "BLOCK", "STORE", "VALUE", "PROOF", "TRUST",   "OWNER", "ASSET", "STORE", "SCALE", "SERVE", "RULES",  "LOGIC", "TOKEN", "FILES", "NODES", "MINER", "CRYPT", "SMART", "IRYNA", "SHUGO", "DESHI", "HIRYS", "COINS", "LEDGR", "HASHY", "KEYSY", "STAKE", "MINTY", 
+"GASPY", "LAYER", "SHARD", "BRIDG", "RELAY", "PROXY", 
+"ROUTR", "PINGS", "SYNCY", "CACHE", "SIGGY", "AUTHY", 
+"ENCRY", "VAULT", "GUARD", "CHECK", "VALET", "TITLE", 
+"CLAIM", "SHARE", "BONDS", "FUNDS", "WALTS", "IRYSS", 
+"ZYRAH", "KIRYA", "VYNEK", "ORYON", "LUMIX", "ZORIN", 
+"RYVEX", "ELYRA", "DRYOS", "CROWD", "TRUST", "VALID", 
+"TRACE", "DEALS", "CODES", "METAS", "SWAPS", "LENDS", 
+"YIELD", "VAULT"
 ];
 // You should have a larger, separate list for VALID_WORDS in a real game, 
 // but for this example, we'll use a subset to keep it simple.
