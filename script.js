@@ -5,8 +5,8 @@ const MAX_ATTEMPTS = 6;
 const CRYPTO_WORDS = [
     "CHAIN", "BLOCK", "STORE", "VALUE", "PROOF", "TRUST", 
     "OWNER", "ASSET", "STORE", "SCALE", "SERVE", "RULES", 
-    "LOGIC", "TOKEN", "FILES", "NODE", "LEDGER", "MINER", 
-    "CRYPT", "SMART", "IRYNA", "SHUGO", "DESHI", "SHIHAN",
+    "LOGIC", "TOKEN", "FILES", "NODES", "MINER", 
+    "CRYPT", "SMART", "IRYNA", "SHUGO", "DESHI",
     "HIRYS"
 ];
 // You should have a larger, separate list for VALID_WORDS in a real game, 
